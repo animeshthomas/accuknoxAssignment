@@ -1,0 +1,7 @@
+id,test_case_name,status
+1,test_no_python_syntax_errors,PASS
+2,test_no_unsafe_deserialization,PASS
+3,test_no_unsafe_yaml_load,PASS
+4,test_no_subprocess_shell_true,PASS
+5,test_no_eval_or_exec,PASS
+6,test_no_hardcoded_aws_access_keys,PASS

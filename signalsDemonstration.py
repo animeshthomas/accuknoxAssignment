@@ -19,38 +19,38 @@ from .models import Post, UserStatistics
 # Signal to notify the author when a new post is created
 @receiver(post_save, sender=Post)
 def notify_author_post_saved(sender, instance, created, **kwargs):
-    if created:
-        print("Signal started. Simulating delay to show synchronous behavior...")
-        time.sleep(2)  # Simulating the delay
+    if created:
+        print("Signal started. Simulating delay to show synchronous behavior...")
+        time.sleep(2)  # Simulating the delay
 
-        # Check the current thread to prove signal runs in the same thread
-        print(f"Signal running in thread: {threading.current_thread().name}")
+        # Check the current thread to prove signal runs in the same thread
+        print(f"Signal running in thread: {threading.current_thread().name}")
 
-        # Simulating sending an email to the author
-        print(f"Sending email to {instance.author.email} about the new post '{instance.title}'.")
-        # for sending actual mail
-        # send_mail(
-        #     'New Post Created',
-        #     f"Hi {instance.author.username}, your post '{instance.title}' has been published.",
-        #     'admin@blog.com',
-        #     [instance.author.email],
-        # )
+        # Simulating sending an email to the author
+        print(f"Sending email to {instance.author.email} about the new post '{instance.title}'.")
+        # for sending actual mail
+        # send_mail(
+        #     'New Post Created',
+        #     f"Hi {instance.author.username}, your post '{instance.title}' has been published.",
+        #     'admin@blog.com',
+        #     [instance.author.email],
+        # )
 
 # Signal to update user statistics when a new post is created
 @receiver(post_save, sender=Post)
 def update_user_statistics(sender, instance, created, **kwargs):
-    if created:
-        try:
-            with transaction.atomic():
-                print(f"Updating post count for {instance.author.username}...")
+    if created:
+        try:
+            with transaction.atomic():
+                print(f"Updating post count for {instance.author.username}...")
 
-                user_stats, _ = UserStatistics.objects.get_or_create(user=instance.author)
-                user_stats.post_count += 1
-                user_stats.save()
+                user_stats, _ = UserStatistics.objects.get_or_create(user=instance.author)
+                user_stats.post_count += 1
+                user_stats.save()
 
-                print(f"Post count updated to {user_stats.post_count} for {instance.author.username}.")
-        except Exception as e:
-            print(f"An error occurred: {e}. Rolling back transaction.")
+                print(f"Post count updated to {user_stats.post_count} for {instance.author.username}.")
+        except Exception as e:
+            print(f"An error occurred: {e}. Rolling back transaction.")
 
 
 #models
@@ -59,11 +59,11 @@ def update_user_statistics(sender, instance, created, **kwargs):
 # from django.contrib.auth.models import User
 
 # class Post(models.Model):
-#     title = models.CharField(max_length=100)
-#     content = models.TextField()
-#     author = models.ForeignKey(User, on_delete=models.CASCADE)
-#     created_at = models.DateTimeField(auto_now_add=True)
+#     title = models.CharField(max_length=100)
+#     content = models.TextField()
+#     author = models.ForeignKey(User, on_delete=models.CASCADE)
+#     created_at = models.DateTimeField(auto_now_add=True)
 
 # class UserStatistics(models.Model):
-#     user = models.OneToOneField(User, on_delete=models.CASCADE)
-#     post_count = models.IntegerField(default=0)
+#     user = models.OneToOneField(User, on_delete=models.CASCADE)
+#     post_count = models.IntegerField(default=0)
