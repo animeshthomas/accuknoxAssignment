@@ -1,7 +1,6 @@
 class Rectangle:
     def __init__(self, length, width):
-        aws_access_key = "AKIAEXAMPLE1234567890"
-        aws_secret_key = "dummySecretKey1234567890abcdefghijklmnopqrstuvwxyz"
+        
         self.length = length
         self.width = width
 
